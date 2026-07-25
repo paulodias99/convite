@@ -12,16 +12,19 @@
   /* =============================================================
      1) MÚSICA — começa a tocar ao abrir o link
      Os navegadores bloqueiam som automático. Então: tenta com som;
-     se bloquear, toca sem som (permitido) e liga o som no primeiro
-     toque/clique/tecla do convidado. O botão no canto controla.
+     se bloquear, toca sem som (permitido) e liga o som já no gesto
+     de arrastar a capa para a primeira página (ou em qualquer outra
+     interação, como atalho de teclado). O botão no canto controla.
      ============================================================= */
   (function musicaDeFundo() {
     const audio = document.getElementById("musica");
     const botao = document.getElementById("btnSom");
+    const book = document.getElementById("book");
     if (!audio || !botao) return;
 
     audio.volume = 0.55;
     let escolhaDoUsuario = false;   // se ele mexer no botão, respeitamos
+    let liberado = false;
 
     function pintar() {
       const mudo = audio.muted || audio.paused;
@@ -36,30 +39,41 @@
       return !audio.paused;
     }
 
+    // liga o som (uma única vez), a não ser que o convidado já tenha
+    // desligado manualmente pelo botão
+    async function liberarSom() {
+      if (liberado || escolhaDoUsuario) return;
+      liberado = true;
+      botao.classList.remove("aguardando");
+      audio.muted = false;
+      try { await audio.play(); } catch {}
+      pintar();
+    }
+
     (async function iniciar() {
-      if (await tocar(true)) { pintar(); return; }   // deu certo com som
+      if (await tocar(true)) { liberado = true; pintar(); return; }   // deu certo com som
 
       await tocar(false);                            // bloqueado: sem som
       botao.classList.add("aguardando");
       pintar();
 
+      // qualquer interação (arrastar o livro, teclado, clicar em algo) libera o som
       const eventos = ["pointerdown", "touchstart", "keydown"];
-      async function liberar(e) {
-        // o próprio botão de som se resolve no click dele
+      function onPrimeiraInteracao(e) {
         if (e && e.target && e.target.closest && e.target.closest("#btnSom")) return;
-        eventos.forEach((ev) => document.removeEventListener(ev, liberar, true));
-        botao.classList.remove("aguardando");
-        if (!escolhaDoUsuario) {
-          audio.muted = false;
-          try { await audio.play(); } catch {}
-        }
-        pintar();
+        eventos.forEach((ev) => document.removeEventListener(ev, onPrimeiraInteracao, true));
+        liberarSom();
       }
-      eventos.forEach((ev) => document.addEventListener(ev, liberar, true));
+      eventos.forEach((ev) => document.addEventListener(ev, onPrimeiraInteracao, true));
     })();
+
+    // garantia direta: o próprio gesto de arrastar a capa (pointerdown no
+    // livro) já libera o som, sem depender só do listener genérico acima
+    if (book) book.addEventListener("pointerdown", liberarSom, true);
 
     botao.addEventListener("click", async () => {
       escolhaDoUsuario = true;
+      liberado = true;
       botao.classList.remove("aguardando");
       if (audio.paused || audio.muted) {
         audio.muted = false;
