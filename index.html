@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rebeca &amp; Paulo · 08.11.2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== MÚSICA ===================== -->
+  <audio id="musica" src="img/music.mp3" preload="auto" loop autoplay playsinline></audio>
+  <button class="som" id="btnSom" type="button" aria-label="Ligar ou desligar a música" title="Música">
+    <span class="som-icone" id="somIcone">&#9835;</span>
+  </button>
+
+  <!-- ===================== LIVRO ===================== -->
+  <main class="livro">
+    <div class="book" id="book">
+
+      <!-- Página 1 — CAPA (imagem do convite) -->
+      <section class="pagina">
+        <div class="moldura moldura-capa">
+          <img class="capa-img" src="img/capa.jpg" alt="Convite Rebeca e Paulo"
+               onerror="this.style.display='none'; this.parentNode.classList.add('sem-capa');" />
+          <!-- fallback caso a imagem ainda não exista -->
+          <div class="conteudo capa">
+            <div class="monograma">R<span>&amp;</span>P</div>
+            <p class="pre">Com as bênçãos de nossas famílias,<br>convidamos você para celebrar</p>
+            <p class="script-frase">o nosso casamento</p>
+            <h1 class="nomes">Rebeca <em>e</em> Paulo</h1>
+            <div class="local">
+              <strong>Lounge Del Mare</strong>
+              <span>Rua Oscar Granjeiro Dantas, N° 1030 — Pacheco, Caucaia</span>
+            </div>
+            <div class="data">08.11.2026 &middot; 15:30</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Página 2 — imagem (img/pag1.jpg) -->
+      <section class="pagina">
+        <div class="moldura moldura-capa">
+          <img class="capa-img" src="img/pag1.jpg" alt="Com as bênçãos de nossas famílias, convidamos você para celebrar o nosso casamento — Isaías 41:20"
+               onerror="this.style.display='none'; this.parentNode.classList.add('sem-capa');" />
+          <!-- fallback caso a imagem não carregue -->
+          <div class="conteudo capa">
+            <div class="monograma">R<span>&amp;</span>P</div>
+            <p class="pre">Com as bênçãos de nossas famílias,<br>convidamos você para celebrar</p>
+            <p class="script-frase">o nosso casamento</p>
+            <div class="data">Isaías 41:20</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Página 3 — Dress Code -->
+      <section class="pagina">
+        <div class="moldura moldura-fundo">
+          <div class="painel">
+            <span class="rotulo">Dress Code</span>
+            <h2 class="titulo">Traje</h2>
+            <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+            <div class="dress">
+              <div class="dress-item">
+                <div class="dress-icone">&#9906;</div>
+                <h3>Homens</h3>
+                <p>Social esporte</p>
+              </div>
+              <div class="dress-item">
+                <div class="dress-icone">&#10047;</div>
+                <h3>Mulheres</h3>
+                <p>Vestido longo</p>
+              </div>
+            </div>
+            <div class="aviso">
+              <span>Não é permitido usar</span>
+              <div class="cores-proibidas">
+                <span class="pill pill-branco">Branco</span>
+                <span class="pill pill-marrom">Marrom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Página 4 — Confirmação -->
+      <section class="pagina">
+        <div class="moldura moldura-fundo">
+          <div class="painel">
+            <span class="rotulo">RSVP</span>
+            <h2 class="titulo">Confirme<br>sua presença</h2>
+            <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+            <p class="texto">Sua presença é o nosso maior presente.<br>Por favor, confirme até <strong>08 de outubro de 2026</strong>.</p>
+            <button class="btn btn-principal" id="abrirConfirmar">Confirmar presença</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Página 5 — Presente (Pix) -->
+      <section class="pagina">
+        <div class="moldura moldura-fundo">
+          <div class="painel">
+            <span class="rotulo">Com carinho</span>
+            <h2 class="titulo">Nosso presente</h2>
+            <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+            <p class="texto">Se desejar nos presentear, ficaremos felizes com uma contribuição via <strong>Pix</strong>.</p>
+            <div class="pix-cartao">
+              <span class="pix-rotulo">Chave Pix (celular)</span>
+              <div class="pix-chave" id="pixChave">85988581570</div>
+              <button class="btn btn-secundario" id="copiarPix">Copiar chave</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Página 6 — Local / Mapa -->
+      <section class="pagina">
+        <div class="moldura moldura-fundo">
+          <div class="painel">
+            <span class="rotulo">Onde será</span>
+            <h2 class="titulo">Lounge Del Mare</h2>
+            <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+            <p class="texto">Rua Oscar Granjeiro Dantas, N° 1030<br>Pacheco, Caucaia — CE</p>
+            <a class="btn btn-principal" id="linkMapa" target="_blank" rel="noopener"
+               href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRiPAtIBCDExNjFqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=br&sa=X&geocode=KcW5s87ONccHMcY-k3FFb0aj&daddr=Rua+Oscar+Granjeiro+Dantas,+N%C2%B0+1030+-+Pacheco,+Caucaia+-+CE,+61623-480">
+              Clique para ver no Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <p class="dica" id="dica">arraste para virar a página</p>
+  </main>
+
+  <!-- ===================== MODAL CONFIRMAÇÃO ===================== -->
+  <div class="modal-fundo" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+      <button class="modal-fechar" id="fecharModal" aria-label="Fechar">&times;</button>
+      <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+      <h2 id="modalTitulo" class="titulo titulo-modal">Confirmar presença</h2>
+      <p class="texto">Digite seu nome e clique em pesquisar:</p>
+      <div class="busca-linha">
+        <input type="text" id="inputNome" class="campo" placeholder="Seu nome" autocomplete="off" />
+        <button class="btn btn-principal" id="btnPesquisar">Pesquisar</button>
+      </div>
+      <div class="resultados" id="resultados"></div>
+      <p class="feedback" id="feedback"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
