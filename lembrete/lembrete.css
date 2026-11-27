@@ -1,0 +1,188 @@
+/* ===================================================================
+   /lembrete — página de rolagem (reaproveita variáveis, botões, campos
+   e modal de ../style.css; aqui só o que é próprio desta página)
+   =================================================================== */
+
+/* o convite trava a rolagem (é um livro); aqui a página rola */
+html { height: auto; scroll-behavior: smooth; }
+body.lembrete { height: auto; min-height: 100%; overflow: visible; }
+
+/* ===================== TOPO (o dia) ===================== */
+
+.topo {
+  background:
+    linear-gradient(180deg, rgba(251,247,236,0.72), rgba(247,241,226,0.90)),
+    url("../img/fundo.jpg") center/cover no-repeat,
+    linear-gradient(180deg, #cfe4ef, #e9dab2);
+  border-bottom: 1.5px solid var(--ouro-claro);
+  padding: clamp(36px, 8vw, 72px) 16px clamp(32px, 6vw, 56px);
+}
+.topo-conteudo {
+  max-width: 620px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 14px;
+}
+.saudacao { font-size: clamp(18px, 4.8vw, 22px); font-style: italic; color: var(--marrom-suave); }
+.topo .nomes { font-size: clamp(58px, 17vw, 96px); }
+
+/* contagem regressiva */
+.contagem { display: flex; gap: clamp(8px, 2.5vw, 14px); margin: 6px 0; }
+.tempo {
+  width: clamp(68px, 20vw, 92px);
+  padding: 12px 0 10px;
+  background: rgba(255,255,255,0.72);
+  border: 1.5px solid var(--ouro);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(70,50,20,0.12);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.tempo strong {
+  font-size: clamp(30px, 9vw, 42px); font-weight: 600; line-height: 1;
+  color: var(--marrom); font-variant-numeric: tabular-nums lining-nums;
+}
+.tempo span { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ouro-escuro); }
+.contagem-fim { font-family: var(--fonte-script); font-size: clamp(38px, 10vw, 54px); color: var(--ouro-escuro); line-height: 1.1; }
+
+.quando { display: flex; flex-direction: column; gap: 3px; }
+.quando strong { font-size: clamp(21px, 5.6vw, 27px); font-weight: 600; color: var(--marrom); }
+.quando span { font-size: clamp(17px, 4.6vw, 20px); color: var(--ouro-escuro); }
+.quando .endereco { font-size: clamp(14px, 3.8vw, 16px); color: var(--marrom-suave); }
+
+.acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.acoes .btn { padding: 12px 22px; font-size: 14px; }
+.acoes .btn-secundario { background: rgba(251,247,236,0.7); }
+
+.passos { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 10px; }
+.passos a {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--marrom); text-decoration: none; font-size: 17px;
+  border-bottom: 1px solid var(--ouro-claro); padding-bottom: 2px;
+}
+.passos b {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ouro); color: #fff; font-size: 14px;
+}
+
+/* ===================== SEÇÕES ===================== */
+
+.secao {
+  max-width: 720px; margin: 0 auto;
+  padding: clamp(44px, 9vw, 72px) 16px 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 12px;
+  scroll-margin-top: 8px;
+}
+.secao .texto { max-width: 44ch; }
+
+.cartao {
+  width: min(100%, 480px);
+  margin-top: 8px;
+  background: rgba(251, 247, 236, 0.85);
+  border: 1px solid var(--ouro-claro);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(70,50,20,0.12);
+  padding: 22px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.cartao .resultados { max-height: none; }
+.cartao .feedback:empty { display: none; }
+.busca-linha .campo { min-width: 0; }
+
+/* ===================== LISTA DE PRESENTES ===================== */
+
+.presentes {
+  width: 100%;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* celular: 2 colunas (10 cards = 5 linhas cheias) */
+  gap: 12px;
+}
+/* tela larga: 4 colunas; os 2 últimos cards dobram de largura e fecham a última linha */
+@media (min-width: 600px) {
+  .presentes { grid-template-columns: repeat(4, 1fr); }
+  .presente:nth-last-child(-n+2) { grid-column: span 2; }
+}
+.presente {
+  cursor: pointer;
+  font-family: var(--fonte-serif); color: var(--marrom);
+  background: linear-gradient(180deg, var(--creme), var(--papel));
+  border: 1px solid var(--ouro-claro);
+  border-radius: 14px;
+  padding: 18px 12px 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  box-shadow: 0 6px 18px rgba(70,50,20,0.10);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.presente:hover, .presente:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--ouro);
+  box-shadow: 0 12px 26px rgba(70,50,20,0.18);
+}
+.presente:focus-visible { outline: 2px solid var(--ouro); outline-offset: 2px; }
+.presente:active { transform: translateY(0); }
+.presente-emoji {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; line-height: 1;
+  background: rgba(255,255,255,0.75);
+  border: 1.5px solid var(--ouro);
+}
+.presente-nome { font-size: 18px; font-weight: 600; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; text-align: center; }
+.presente-detalhe { font-size: 15px; font-style: italic; color: var(--marrom-suave); line-height: 1.2; margin-top: -2px; }
+.presente-valor { margin-top: auto; font-size: 22px; font-weight: 700; color: var(--ouro-escuro); font-variant-numeric: lining-nums; }
+.presente-cta {
+  margin-top: 4px;
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 7px 16px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--ouro-claro), var(--ouro)); color: #fff;
+}
+.presente.livre { border-style: dashed; border-color: var(--ouro); }
+
+.btn-copiar { width: 100%; max-width: 320px; }
+.btn-copiar.copiado { background: var(--verde-palma); box-shadow: none; }
+
+/* ===================== MODAL DO PRESENTE ===================== */
+
+.modal-presente { gap: 10px; padding: 34px 22px 26px; max-height: calc(100dvh - 40px); overflow-y: auto; }
+.mp-emoji { font-size: 54px; line-height: 1; }
+.modal-presente .titulo-modal { font-size: clamp(34px, 9vw, 44px); }
+.mp-valor { font-size: 30px; font-weight: 700; color: var(--ouro-escuro); font-variant-numeric: lining-nums; }
+.modal-presente .pix-cartao { width: 100%; margin-top: 4px; }
+.mp-passos {
+  width: 100%; margin-top: 4px; padding-left: 26px;
+  text-align: left; font-size: 17px; line-height: 1.5; color: var(--marrom-suave);
+}
+.modal-presente .feedback:empty { display: none; }
+
+/* aviso flutuante "chave copiada" */
+.aviso-copiado {
+  position: fixed; left: 50%; bottom: 22px; z-index: 60;
+  transform: translate(-50%, 20px);
+  background: var(--verde-palma); color: #fff;
+  font-size: 17px; font-weight: 600;
+  padding: 12px 22px; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(40,28,10,0.3);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: calc(100vw - 32px); text-align: center;
+}
+.aviso-copiado.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===================== RODAPÉ ===================== */
+
+.rodape {
+  margin-top: clamp(48px, 10vw, 80px);
+  padding: 36px 16px 44px;
+  border-top: 1.5px solid var(--ouro-claro);
+  background: rgba(251,247,236,0.5);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
+.rodape .monograma { font-size: 64px; }
+.rodape p { font-size: 18px; font-style: italic; color: var(--marrom-suave); }
+.rodape a { color: var(--ouro-escuro); font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .presente, .aviso-copiado { transition: none; }
+}

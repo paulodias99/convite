@@ -23,8 +23,7 @@ as confirmações de presença são gravadas numa **planilha Google** (via Apps 
 2. **Convite** — imagem `img/pag1.jpg`
 3. **Traje** — dress code
 4. **Presença** — botão que abre o modal de confirmação (RSVP)
-5. **Presente** — chave Pix (celular) com botão de copiar
-6. **Local** — mapa e botão para o Google Maps
+5. **Local** — mapa e botão para o Google Maps
 
 Navegue com as **setas do teclado** (← →) ou **arrastando** (swipe) no celular.
 Cada troca de página faz a animação de virar.
@@ -70,3 +69,9 @@ formato original e **não é mais lido pelo site**.
   coluna B = `FALSE`.
 - **Ver quem confirmou:** os confirmados ficam com `TRUE` na coluna B — dá pra ver
   direto na planilha, sem precisar abrir o site.
+
+## Lembrete e presentes
+
+A lista de presentes (com a chave Pix) saiu do convite e fica só na página
+`/lembrete` (pasta `lembrete/`), junto com a contagem regressiva e a confirmação
+de presença.

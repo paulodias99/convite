@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rebeca e Paulo//Casamento//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:casamento-rebeca-paulo-20270110@convite
+DTSTAMP:20260101T000000Z
+DTSTART:20270110T190000Z
+DTEND:20270111T000000Z
+SUMMARY:Casamento Rebeca & Paulo
+LOCATION:Lounge Del Mare - Rua Oscar Granjeiro Dantas\, 1030 - Pacheco\, Caucaia - CE
+DESCRIPTION:Traje: social esporte (homens) e vestido longo (mulheres). Evite branco e marrom.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Amanhã: casamento Rebeca & Paulo
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT3H
+ACTION:DISPLAY
+DESCRIPTION:Hoje às 16h: casamento Rebeca & Paulo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

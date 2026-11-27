@@ -174,24 +174,7 @@
   });
 
   /* =============================================================
-     3) COPIAR PIX
-     ============================================================= */
-  const copiarPix = document.getElementById("copiarPix");
-  const pixChave = document.getElementById("pixChave").textContent.trim();
-  copiarPix.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(pixChave); }
-    catch {
-      const t = document.createElement("textarea");
-      t.value = pixChave; document.body.appendChild(t); t.select();
-      document.execCommand("copy"); t.remove();
-    }
-    copiarPix.textContent = "Chave copiada ✓";
-    copiarPix.classList.add("copiado");
-    setTimeout(() => { copiarPix.textContent = "Copiar chave"; copiarPix.classList.remove("copiado"); }, 2200);
-  });
-
-  /* =============================================================
-     4) CONVIDADOS (Google Sheets via Apps Script)
+     3) CONVIDADOS (Google Sheets via Apps Script)
      A planilha e a fonte de verdade. O doGet devolve a lista em JSON;
      o doPost recebe { nome } e marca confirmacao = true na linha certa.
      ============================================================= */

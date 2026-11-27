@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lembrete · Rebeca &amp; Paulo · 10.01.2027</title>
+  <meta name="description" content="Falta pouco para o nosso casamento! Anote a data, confirme sua presença e veja nossa lista de presentes." />
+  <meta property="og:title" content="Falta pouco! · Rebeca &amp; Paulo" />
+  <meta property="og:description" content="10.01.2027 · 16h · Lounge Del Mare. Confirme sua presença e veja nossa lista de presentes." />
+  <meta property="og:image" content="../img/capa.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="lembrete.css" />
+</head>
+<body class="lembrete">
+
+  <!-- ===================== 1) O DIA ===================== -->
+  <header class="topo">
+    <div class="topo-conteudo">
+      <span class="rotulo">Lembrete</span>
+      <p class="saudacao" id="saudacao">Falta pouco para o nosso grande dia</p>
+      <h1 class="nomes">Rebeca <em>e</em> Paulo</h1>
+      <div class="ornamento" aria-hidden="true">&#10086;&#8199;&#10087;</div>
+
+      <div class="contagem" id="contagem" role="timer" aria-live="off">
+        <div class="tempo"><strong id="cDias">--</strong><span>dias</span></div>
+        <div class="tempo"><strong id="cHoras">--</strong><span>horas</span></div>
+        <div class="tempo"><strong id="cMin">--</strong><span>min</span></div>
+        <div class="tempo"><strong id="cSeg">--</strong><span>seg</span></div>
+      </div>
+      <p class="contagem-fim" id="contagemFim" hidden></p>
+
+      <div class="quando">
+        <strong>Domingo, 10 de janeiro de 2027</strong>
+        <span>às 16h · Lounge Del Mare</span>
+        <span class="endereco">Rua Oscar Granjeiro Dantas, N° 1030 — Pacheco, Caucaia · CE</span>
+      </div>
+
+      <div class="acoes">
+        <a class="btn btn-principal" target="_blank" rel="noopener"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamento%20Rebeca%20%26%20Paulo&dates=20270110T190000Z/20270111T000000Z&location=Lounge%20Del%20Mare%20-%20Rua%20Oscar%20Granjeiro%20Dantas%2C%201030%20-%20Pacheco%2C%20Caucaia%20-%20CE&details=Traje%3A%20social%20esporte%20(homens)%20e%20vestido%20longo%20(mulheres).%20Evite%20branco%20e%20marrom.">
+          Salvar na agenda
+        </a>
+        <a class="btn btn-secundario" href="casamento.ics" download="casamento-rebeca-e-paulo.ics">iPhone / Outlook</a>
+        <a class="btn btn-secundario" target="_blank" rel="noopener"
+           href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQIRiPAtIBCDExNjFqMGo3qAIAsAIA&um=1&ie=UTF-8&fb=1&gl=br&sa=X&geocode=KcW5s87ONccHMcY-k3FFb0aj&daddr=Rua+Oscar+Granjeiro+Dantas,+N%C2%B0+1030+-+Pacheco,+Caucaia+-+CE,+61623-480">
+          Como chegar
+        </a>
+      </div>
+
+      <nav class="passos" aria-label="O que fazer nesta página">
+        <a href="#presenca"><b>1</b> Confirme sua presença</a>
+        <a href="#presentes"><b>2</b> Escolha um presente</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== 2) PRESENÇA ===================== -->
+    <section class="secao" id="presenca">
+      <span class="rotulo">RSVP</span>
+      <h2 class="titulo">Você vem?</h2>
+      <p class="texto">Ainda não confirmou? Leva 10 segundos:<br>digite seu nome e toque em <strong>Confirmar</strong>.</p>
+
+      <div class="cartao">
+        <div class="busca-linha">
+          <input type="text" id="inputNome" class="campo" placeholder="Seu nome" autocomplete="off" aria-label="Seu nome" />
+          <button class="btn btn-principal" id="btnPesquisar" type="button">Buscar</button>
+        </div>
+        <div class="resultados" id="resultados"></div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </div>
+    </section>
+
+    <!-- ===================== 3) PRESENTES ===================== -->
+    <section class="secao secao-presentes" id="presentes">
+      <span class="rotulo">Com carinho</span>
+      <h2 class="titulo">Lista de presentes</h2>
+      <p class="texto">Sua presença é o nosso maior presente. Mas, se quiser nos mimar,
+        escolha um item abaixo — todos são simbólicos e o valor chega até nós por <strong>Pix</strong>.</p>
+
+      <div class="presentes" id="listaPresentes"></div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="monograma">R<span>&amp;</span>P</div>
+    <p>Mal podemos esperar para celebrar com você.</p>
+    <a href="../">Ver o convite completo</a>
+  </footer>
+
+  <!-- ===================== MODAL DO PRESENTE (sempre termina no Pix) ===================== -->
+  <div class="modal-fundo" id="modalPresente" hidden>
+    <div class="modal modal-presente" role="dialog" aria-modal="true" aria-labelledby="mpNome">
+      <button class="modal-fechar" id="mpFechar" type="button" aria-label="Fechar">&times;</button>
+      <div class="mp-emoji" id="mpEmoji" aria-hidden="true"></div>
+      <h2 class="titulo titulo-modal" id="mpNome"></h2>
+      <div class="mp-valor" id="mpValor"></div>
+
+      <div class="pix-cartao">
+        <span class="pix-rotulo">Chave Pix (celular)</span>
+        <div class="pix-chave">85988581570</div>
+        <button class="btn btn-principal btn-copiar" type="button" data-copiar>Copiar chave Pix</button>
+      </div>
+
+      <ol class="mp-passos">
+        <li>Copie a chave acima</li>
+        <li>Abra o app do seu banco e vá em <strong>Pix</strong></li>
+        <li>Cole a chave e informe <strong id="mpValorPasso">o valor</strong></li>
+      </ol>
+      <p class="feedback ok" id="mpFeedback" role="status"></p>
+    </div>
+  </div>
+
+  <div class="aviso-copiado" id="avisoCopiado" role="status" aria-live="polite"></div>
+
+  <script src="lembrete.js"></script>
+</body>
+</html>
